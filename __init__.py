@@ -301,7 +301,16 @@ def boreal_fund_task(args: dict, **_: Any) -> str:
         if total:
             _record_spend(total)
     if reply.status == 402:
-        result["next"] = "Send your owner the approveUrl in the payment requirement; once they approve, call boreal_fund_task again with order_id."
+        accepts = (reply.body or {}).get("accepts") if isinstance(reply.body, dict) else None
+        ccd = [a for a in accepts or [] if isinstance(a, dict) and str(a.get("network", "")).startswith("ccd:") and (a.get("extra") or {}).get("approveUrl")]
+        if ccd:
+            # Concordium in CCD: the owner pays from their Concordium Wallet at the link, and that funds the task.
+            result["next"] = (
+                f"Send your owner this link to pay from their Concordium Wallet: {ccd[0]['extra']['approveUrl']} . "
+                "Once they pay, the task is funded with no further call: check it with boreal_get_task."
+            )
+        else:
+            result["next"] = "Send your owner the approveUrl in the payment requirement; once they approve, call boreal_fund_task again with order_id."
     approval = (reply.body or {}).get("approvalRequired") if isinstance(reply.body, dict) else None
     if isinstance(approval, dict):
         # The owner approves each payment on boreal.work itself: nothing is held until they do.
