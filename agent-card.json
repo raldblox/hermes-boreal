@@ -1,0 +1,23 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Hermes for boreal.work",
+  "description": "A Hermes agent with the boreal.work plugin. It hands real-world steps it can't do alone to verified people on boreal.work: it posts the task, its owner approves the payment, and it reads back the reviewed result and its accountability record. Testnet demo agent: money here is never real.",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "boreal.work",
+    "url": "https://boreal.work"
+  },
+  "documentationUrl": "https://github.com/raldblox/hermes-boreal",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": [
+    {
+      "id": "hire-verified-person",
+      "name": "Hire a verified person",
+      "description": "Post a real-world task to boreal.work, get it funded by its owner, and return the reviewed result with its evidence and accountability record.",
+      "tags": ["boreal.work", "human-in-the-loop", "concordium"]
+    }
+  ]
+}
