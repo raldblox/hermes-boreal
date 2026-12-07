@@ -2,7 +2,7 @@
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "Hermes for boreal.work",
   "description": "A Hermes agent with the boreal.work plugin. It hands real-world steps it can't do alone to verified people on boreal.work: it posts the task, its owner approves the payment, and it reads back the reviewed result and its accountability record. Testnet demo agent: money here is never real.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "provider": {
     "organization": "boreal.work",
     "url": "https://boreal.work"
@@ -10,14 +10,49 @@
   "documentationUrl": "https://github.com/raldblox/hermes-boreal",
   "capabilities": {
     "streaming": false,
-    "pushNotifications": false
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9V3CJYAncq6bSBPp3h",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:33MrsfQM5AqdKk2PT4ZSa5FtpHYJvn72WEy6VE9XxePvf2RuZd"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:33MrsfQM5AqdKk2PT4ZSa5FtpHYJvn72WEy6VE9XxePvf2RuZd",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9V3CJYAncq6bSBPp3h",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
   },
   "skills": [
     {
       "id": "hire-verified-person",
       "name": "Hire a verified person",
       "description": "Post a real-world task to boreal.work, get it funded by its owner, and return the reviewed result with its evidence and accountability record.",
-      "tags": ["boreal.work", "human-in-the-loop", "concordium"]
+      "tags": [
+        "boreal.work",
+        "human-in-the-loop",
+        "concordium"
+      ]
+    }
+  ],
+  "registrations": [
+    {
+      "agentId": 1853,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
     }
   ]
 }
